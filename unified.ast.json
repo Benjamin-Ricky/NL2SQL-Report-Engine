@@ -1,0 +1,219 @@
+{
+  "type": "Program",
+  "dialect": "dm",
+  "meta": {
+    "normalized_sql": "",
+    "source_hash": "",
+    "errors": [],
+    "changes": []
+  },
+  "statements": [
+    {
+      "type": "CTE",
+      "with": [
+        {
+          "name": "${CTE_NAME_1}",
+          "columns": ["${CTE_COL_1}", "${CTE_COL_2}"],
+          "query": {
+            "type": "Select",
+            "distinct": false,
+            "projections": [
+              { "type": "Column", "name": "${SRC_ALIAS}.${SRC_COL_1}", "alias": "", "star": false },
+              { "type": "Func", "name": "COUNT", "args": [{ "type": "Column", "name": "${SRC_ALIAS}.${SRC_COL_2}", "alias": "", "star": false }], "alias": "${AGG_ALIAS}" }
+            ],
+            "from": {
+              "relations": [
+                { "type": "Table", "name": "${SRC_SCHEMA}.${SRC_TABLE}", "alias": "${SRC_ALIAS}" }
+              ]
+            },
+            "where": {
+              "type": "Binary",
+              "op": "AND",
+              "left": { "type": "Like", "expr": { "type": "Column", "name": "${SRC_ALIAS}.${LIKE_COL}" }, "pattern": { "type": "Literal", "kind": "string", "value": "${LIKE_PATTERN}" }, "negated": false },
+              "right": {
+                "type": "Between",
+                "expr": { "type": "Column", "name": "${SRC_ALIAS}.${TIME_COL}" },
+                "low": { "type": "Literal", "kind": "string", "value": "${DATE_START}" },
+                "high": { "type": "Literal", "kind": "string", "value": "${DATE_END}" },
+                "negated": false
+              }
+            },
+            "group_by": [
+              { "type": "Column", "name": "${SRC_ALIAS}.${GROUP_COL_1}", "alias": "", "star": false }
+            ],
+            "having": null,
+            "order_by": [
+              { "expr": { "type": "Column", "name": "${SRC_ALIAS}.${ORDER_COL}" }, "direction": "ASC", "nulls": null }
+            ],
+            "limit": { "count": { "type": "Literal", "kind": "int", "value": 100 }, "offset": null }
+          }
+        }
+      ],
+      "body": {
+        "type": "Select",
+        "distinct": false,
+        "projections": [
+          { "type": "Column", "name": "${W_ALIAS}.${W_COL}", "alias": "${W_ALIAS_OUT}", "star": false },
+          {
+            "type": "Case",
+            "base": null,
+            "whens": [
+              {
+                "when": { "type": "Binary", "op": "GT", "left": { "type": "Column", "name": "${W_ALIAS}.${NUM_COL}" }, "right": { "type": "Literal", "kind": "int", "value": 0 } },
+                "then": { "type": "Literal", "kind": "string", "value": "Y" }
+              }
+            ],
+            "else": { "type": "Literal", "kind": "string", "value": "N" },
+            "alias": "${CASE_ALIAS}"
+          }
+        ],
+        "from": {
+          "relations": [
+            { "type": "Table", "name": "${W_SCHEMA}.${W_TABLE}", "alias": "${W_ALIAS}" },
+            {
+              "type": "InnerJoin",
+              "left": { "type": "Table", "name": "${W_SCHEMA}.${W_TABLE}", "alias": "${W_ALIAS}" },
+              "right": { "type": "SubqueryRef", "alias": "${CTE_ALIAS}", "subquery": { "type": "Select", "distinct": false, "projections": [{ "type": "Column", "name": "${CTE_NAME_1}.${CTE_COL_1}", "alias": "", "star": false }], "from": { "relations": [{ "type": "Table", "name": "${CTE_NAME_1}", "alias": "" }] }, "where": null, "group_by": null, "having": null, "order_by": null, "limit": null } },
+              "on": { "type": "Binary", "op": "EQ", "left": { "type": "Column", "name": "${W_ALIAS}.${JOIN_COL_L}" }, "right": { "type": "Column", "name": "${CTE_ALIAS}.${JOIN_COL_R}" } },
+              "using": []
+            }
+          ]
+        },
+        "where": null,
+        "group_by": null,
+        "having": null,
+        "order_by": null,
+        "limit": null
+      }
+    },
+    {
+      "type": "Select",
+      "distinct": false,
+      "projections": [
+        { "type": "Column", "name": "${A}.${COL_1}", "alias": "", "star": false },
+        {
+          "type": "Func",
+          "name": "SUM",
+          "args": [{ "type": "Column", "name": "${A}.${COL_2}", "alias": "", "star": false }],
+          "alias": "${SUM_ALIAS}"
+        },
+        {
+          "type": "Cast",
+          "expr": { "type": "Column", "name": "${A}.${NUMERIC_COL}" },
+          "to": "DECIMAL(18,2)",
+          "alias": "${CAST_ALIAS}"
+        },
+        {
+          "type": "Subquery",
+          "query": {
+            "type": "Select",
+            "distinct": true,
+            "projections": [{ "type": "Column", "name": "${B}.${SUB_COL}", "alias": "", "star": false }],
+            "from": { "relations": [{ "type": "Table", "name": "${B_SCHEMA}.${B_TABLE}", "alias": "${B}" }] },
+            "where": {
+              "type": "Binary",
+              "op": "EQ",
+              "left": { "type": "Column", "name": "${B}.${FK_COL}" },
+              "right": { "type": "Column", "name": "${A}.${PK_COL}" }
+            },
+            "group_by": null,
+            "having": null,
+            "order_by": null,
+            "limit": { "count": { "type": "Literal", "kind": "int", "value": 1 }, "offset": null }
+          }
+        }
+      ],
+      "from": {
+        "relations": [
+          { "type": "Table", "name": "${A_SCHEMA}.${A_TABLE}", "alias": "${A}" },
+          {
+            "type": "LeftJoin",
+            "left": { "type": "Table", "name": "${A_SCHEMA}.${A_TABLE}", "alias": "${A}" },
+            "right": { "type": "Table", "name": "${B_SCHEMA}.${B_TABLE}", "alias": "${B}" },
+            "on": {
+              "type": "Binary",
+              "op": "AND",
+              "left": { "type": "Binary", "op": "EQ", "left": { "type": "Column", "name": "${A}.${JOIN_A}" }, "right": { "type": "Column", "name": "${B}.${JOIN_B}" } },
+              "right": { "type": "Like", "expr": { "type": "Column", "name": "${B}.${JOIN_FILTER_COL}" }, "pattern": { "type": "Literal", "kind": "string", "value": "${PATTERN}" }, "negated": false }
+            },
+            "using": []
+          }
+        ]
+      },
+      "where": {
+        "type": "Binary",
+        "op": "OR",
+        "left": { "type": "Binary", "op": "GT", "left": { "type": "Column", "name": "${A}.${AMOUNT_COL}" }, "right": { "type": "Literal", "kind": "int", "value": 0 } },
+        "right": { "type": "In", "expr": { "type": "Column", "name": "${A}.${STATUS_COL}" }, "set": [{ "type": "Literal", "kind": "string", "value": "${S1}" }, { "type": "Literal", "kind": "string", "value": "${S2}" }], "negated": false }
+      },
+      "group_by": [
+        { "type": "Column", "name": "${A}.${COL_1}", "alias": "", "star": false }
+      ],
+      "having": {
+        "type": "Binary",
+        "op": "GT",
+        "left": { "type": "Func", "name": "SUM", "args": [{ "type": "Column", "name": "${A}.${COL_2}", "alias": "", "star": false }] },
+        "right": { "type": "Literal", "kind": "int", "value": 0 }
+      },
+      "order_by": [
+        { "expr": { "type": "Column", "name": "${A}.${COL_1}" }, "direction": "ASC", "nulls": null },
+        { "expr": { "type": "Func", "name": "COUNT", "args": [{ "type": "Column", "name": "${A}.${COL_2}" }] }, "direction": "DESC", "nulls": "LAST" }
+      ],
+      "limit": { "count": { "type": "Literal", "kind": "int", "value": 1000 }, "offset": { "type": "Literal", "kind": "int", "value": 0 } }
+    },
+    {
+      "type": "Insert",
+      "overwrite": false,
+      "table": { "type": "Table", "name": "${TGT_SCHEMA}.${TGT_TABLE}", "alias": "" },
+      "columns": ["${TGT_COL_1}", "${TGT_COL_2}"],
+      "source": {
+        "type": "Select",
+        "distinct": false,
+        "projections": [
+          { "type": "Column", "name": "${SRC_ALIAS}.${SRC_COL_1}", "alias": "", "star": false },
+          { "type": "Column", "name": "${SRC_ALIAS}.${SRC_COL_2}", "alias": "", "star": false }
+        ],
+        "from": { "relations": [{ "type": "Table", "name": "${SRC_SCHEMA}.${SRC_TABLE}", "alias": "${SRC_ALIAS}" }] },
+        "where": null,
+        "group_by": null,
+        "having": null,
+        "order_by": null,
+        "limit": null
+      }
+    },
+    {
+      "type": "CreateTable",
+      "if_not_exists": true,
+      "table": { "type": "Table", "name": "${NEW_SCHEMA}.${NEW_TABLE}", "alias": "" },
+      "columns": [
+        { "name": "${NEW_COL_1}", "data_type": "VARCHAR2(100)", "nullable": true, "default": null, "comment": "" },
+        { "name": "${NEW_COL_2}", "data_type": "NUMBER(18,2)", "nullable": false, "default": { "type": "Literal", "kind": "int", "value": 0 }, "comment": "" }
+      ],
+      "partition_by": null,
+      "cluster_by": null,
+      "properties": null,
+      "as_select": null
+    },
+    {
+      "type": "AlterTable",
+      "table": { "type": "Table", "name": "${ALT_SCHEMA}.${ALT_TABLE}", "alias": "" },
+      "actions": [
+        { "type": "AddColumn", "column": { "name": "${ADD_COL}", "data_type": "TIMESTAMP(39,6)", "nullable": true, "default": null, "comment": "" } },
+        { "type": "ModifyColumn", "column": { "name": "${MOD_COL}", "data_type": "VARCHAR2(255)", "nullable": true, "default": null, "comment": "" } },
+        { "type": "DropColumn", "name": "${DROP_COL}" }
+      ]
+    },
+    {
+      "type": "CommentOn",
+      "target": "Table",
+      "name": "${COMM_SCHEMA}.${COMM_TABLE}",
+      "comment": "${TABLE_COMMENT}"
+    },
+    {
+      "type": "CommentOn",
+      "target": "Column",
+      "name": "${COMM_SCHEMA}.${COMM_TABLE}.${COMM_COLUMN}",
+      "comment": "${COLUMN_COMMENT}"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "dialect": "dm",
+  "statements": [
+    {
+      "type": "Select",
+      "projections": [
+        {
+          "type": "Func",
+          "name": "COUNT",
+          "args": [
+            {
+              "type": "Column",
+              "name": "t.PASS_TIME",
+              "star": false
+            }
+          ],
+          "alias": "pass_count"
+        },
+        {
+          "type": "Column",
+          "name": "t.STATUS_COL",
+          "star": false
+        },
+        {
+          "type": "Column",
+          "name": "t.SITE_ID",
+          "star": false
+        }
+      ],
+      "from": {
+        "relations": [
+          {
+            "type": "Table",
+            "name": "your_schema.your_table",
+            "alias": "t"
+          }
+        ]
+      },
+      "where": {
+        "type": "Binary",
+        "op": "AND",
+        "left": {
+          "type": "Between",
+          "expr": {
+            "type": "Column",
+            "name": "t.PASS_TIME",
+            "star": false
+          },
+          "low": {
+            "type": "Literal",
+            "kind": "string",
+            "value": "2024-01-01"
+          },
+          "high": {
+            "type": "Literal",
+            "kind": "string",
+            "value": "2024-12-31"
+          }
+        },
+        "right": {
+          "type": "Binary",
+          "op": "EQ",
+          "left": {
+            "type": "Column",
+            "name": "t.STATUS_COL",
+            "star": false
+          },
+          "right": {
+            "type": "Literal",
+            "kind": "string",
+            "value": "active"
+          }
+        }
+      },
+      "group_by": [
+        {
+          "type": "Column",
+          "name": "t.STATUS_COL",
+          "star": false
+        },
+        {
+          "type": "Column",
+          "name": "t.SITE_ID",
+          "star": false
+        }
+      ]
+    }
+  ]
+}

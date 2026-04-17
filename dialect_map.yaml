@@ -1,0 +1,141 @@
+target: ansi
+dialects:
+   # 达梦8
+  dm:
+    read_as: oracle
+    identifier_quote: "\""
+    concat_op: "||"
+    format_model_map:
+      "YYYY-MM-DD": "%Y-%m-%d"
+      "YYYY-MM-DD HH24:MI:SS": "%Y-%m-%d %H:%M:%S"
+      "YYYYMMDD": "%Y%m%d"
+      "YYYYMM": "%Y%m"
+      "YYYY-MM": "%Y-%m"
+      "HH24:MI:SS": "%H:%M:%S"
+    function_map:
+      SYSDATE: CURRENT_TIMESTAMP
+      SYSTIMESTAMP: CURRENT_TIMESTAMP
+      NVL: COALESCE
+      DECODE: CASE
+      SUBSTR: SUBSTRING
+      INSTR: POSITION 
+      TRUNC: DATE_TRUNC
+      ROUND: ROUND
+      LAST_DAY: LAST_DAY
+      NEXT_DAY: NEXT_DAY
+      ADD_MONTHS: DATE_ADD
+      MONTHS_BETWEEN: MONTHS_BETWEEN
+      TO_CHAR: TO_CHAR
+      TO_DATE: TO_DATE
+      TO_TIMESTAMP: TO_TIMESTAMP
+      EXTRACT: EXTRACT
+    rewrite_templates:
+      TRUNC:
+        YEAR: "DATE_TRUNC('year', {expr})"
+        YYYY: "DATE_TRUNC('year', {expr})"
+        QUARTER: "DATE_TRUNC('quarter', {expr})"
+        MM: "DATE_TRUNC('month', {expr})"
+        MON: "DATE_TRUNC('month', {expr})"
+        MONTH: "DATE_TRUNC('month', {expr})"
+        DD: "DATE_TRUNC('day', {expr})"
+        DAY: "DATE_TRUNC('day', {expr})"
+        HH24: "DATE_TRUNC('hour', {expr})"
+      ADD_MONTHS: "DATE_ADD({date}, INTERVAL '{n}' MONTH)"
+      HOUR: "EXTRACT(HOUR FROM {expr})"
+    date_literal:
+      style: "DATE '{YYYY}-{MM}-{DD}'"
+    limit_syntax:
+      count_only: "FETCH FIRST {count} ROWS ONLY"
+      with_offset: "OFFSET {offset} ROWS FETCH FIRST {count} ROWS ONLY"
+    boolean_literal:
+      true: "1"
+      false: "0"
+
+  # 其他主流数据库
+  oracle:
+    identifier_quote: "\""
+    concat_op: "||"
+    function_map:
+      SYSDATE: CURRENT_TIMESTAMP
+      SYSTIMESTAMP: CURRENT_TIMESTAMP
+      NVL: COALESCE
+      DECODE: CASE
+      SUBSTR: SUBSTRING
+      INSTR: POSITION
+      TRUNC: DATE_TRUNC
+      ADD_MONTHS: DATE_ADD
+      TO_CHAR: TO_CHAR
+      TO_DATE: TO_DATE
+      TO_TIMESTAMP: TO_TIMESTAMP
+    format_model_map:
+      "YYYY-MM-DD": "%Y-%m-%d"
+      "YYYY-MM-DD HH24:MI:SS": "%Y-%m-%d %H:%M:%S"
+    date_literal:
+      style: "DATE '{YYYY}-{MM}-{DD}'"
+    limit_syntax:
+      count_only: "FETCH FIRST {count} ROWS ONLY"
+      with_offset: "OFFSET {offset} ROWS FETCH FIRST {count} ROWS ONLY"
+
+  postgres:
+    identifier_quote: "\""
+    concat_op: "||"
+    function_map:
+      NOW: CURRENT_TIMESTAMP
+      DATE_TRUNC: DATE_TRUNC
+      TO_CHAR: TO_CHAR
+      TO_TIMESTAMP: TO_TIMESTAMP
+      COALESCE: COALESCE
+      SUBSTRING: SUBSTRING
+    date_literal:
+      style: "DATE '{YYYY}-{MM}-{DD}'"
+    limit_syntax:
+      count_only: "LIMIT {count}"
+      with_offset: "LIMIT {count} OFFSET {offset}"
+
+  mysql:
+    identifier_quote: "`"
+    concat_op: "CONCAT"
+    function_map:
+      NOW: CURRENT_TIMESTAMP
+      IFNULL: COALESCE
+      SUBSTRING: SUBSTRING
+      DATE_ADD: DATE_ADD
+      DATE_SUB: DATE_SUB
+      DATE_FORMAT: DATE_FORMAT
+    date_literal:
+      style: "DATE '{YYYY}-{MM}-{DD}'"
+    limit_syntax:
+      count_only: "LIMIT {count}"
+      with_offset: "LIMIT {count} OFFSET {offset}"
+
+  trino:
+    identifier_quote: "\""
+    concat_op: "CONCAT"
+    function_map:
+      CURRENT_DATE: CURRENT_DATE
+      CURRENT_TIMESTAMP: CURRENT_TIMESTAMP
+      DATE_ADD: DATE_ADD
+      DATE_TRUNC: DATE_TRUNC
+      DATE_FORMAT: DATE_FORMAT
+      SUBSTRING: SUBSTRING
+    date_literal:
+      style: "DATE '{YYYY}-{MM}-{DD}'"
+    limit_syntax:
+      count_only: "LIMIT {count}"
+      with_offset: "LIMIT {count} OFFSET {offset}"
+
+  ansi:
+    identifier_quote: "\""
+    concat_op: "||"
+    function_map:
+      CURRENT_DATE: CURRENT_DATE
+      CURRENT_TIMESTAMP: CURRENT_TIMESTAMP
+      DATE_TRUNC: DATE_TRUNC
+      COALESCE: COALESCE
+      SUBSTRING: SUBSTRING
+      EXTRACT: EXTRACT
+    date_literal:
+      style: "DATE '{YYYY}-{MM}-{DD}'"
+    limit_syntax:
+      count_only: "FETCH FIRST {count} ROWS ONLY"
+      with_offset: "OFFSET {offset} ROWS FETCH FIRST {count} ROWS ONLY"

@@ -1,0 +1,415 @@
+{
+  "metrics": {
+    "船舶数量": {
+      "rule_id": "shiplock_passage_count",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": null,
+      "aggregation": "COUNT"
+    },
+    "通行": {
+      "rule_id": "shiplock_passage_count",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": null,
+      "aggregation": "COUNT"
+    },
+    "过闸": {
+      "rule_id": "shiplock_passage_count",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": null,
+      "aggregation": "COUNT"
+    },
+    "艘次": {
+      "rule_id": "shiplock_passage_count",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": null,
+      "aggregation": "COUNT"
+    },
+    "统计": {
+      "rule_id": "shiplock_passage_count",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": null,
+      "aggregation": "COUNT"
+    },
+    "等待": {
+      "rule_id": "waiting_ships_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_WAIT_INFO_STAT",
+      "field": "NUM_QUEUE_U+NUM_QUEUE_D",
+      "aggregation": "SUM"
+    },
+    "待闸": {
+      "rule_id": "waiting_ships_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_WAIT_INFO_STAT",
+      "field": "NUM_QUEUE_U+NUM_QUEUE_D",
+      "aggregation": "SUM"
+    },
+    "排队": {
+      "rule_id": "waiting_ships_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_WAIT_INFO_STAT",
+      "field": "NUM_QUEUE_U+NUM_QUEUE_D",
+      "aggregation": "SUM"
+    },
+    "拥堵": {
+      "rule_id": "waiting_ships_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_WAIT_INFO_STAT",
+      "field": "NUM_QUEUE_U+NUM_QUEUE_D",
+      "aggregation": "SUM"
+    },
+    "调度": {
+      "rule_id": "flow_monitoring",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "INFLOW_FLOW",
+      "aggregation": "AVG"
+    },
+    "载重": {
+      "rule_id": "cargo_tonnage_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "TONNAGE",
+      "aggregation": "SUM"
+    },
+    "货物": {
+      "rule_id": "cargo_tonnage_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "TONNAGE",
+      "aggregation": "SUM"
+    },
+    "吨位": {
+      "rule_id": "cargo_tonnage_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "TONNAGE",
+      "aggregation": "SUM"
+    },
+    "运输能力": {
+      "rule_id": "cargo_tonnage_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "TONNAGE",
+      "aggregation": "SUM"
+    },
+    "经济价值": {
+      "rule_id": "cargo_tonnage_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "TONNAGE",
+      "aggregation": "SUM"
+    },
+    "装载效率": {
+      "rule_id": "ship_loading_efficiency",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "TONNAGE/BASE_TONNAGE*100",
+      "aggregation": "AVG"
+    },
+    "载重率": {
+      "rule_id": "ship_loading_efficiency",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "TONNAGE/BASE_TONNAGE*100",
+      "aggregation": "AVG"
+    },
+    "船舶规模": {
+      "rule_id": "ship_loading_efficiency",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "TONNAGE/BASE_TONNAGE*100",
+      "aggregation": "AVG"
+    },
+    "利用率": {
+      "rule_id": "ship_loading_efficiency",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "TONNAGE/BASE_TONNAGE*100",
+      "aggregation": "AVG"
+    },
+    "效率": {
+      "rule_id": "ship_loading_efficiency",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "TONNAGE/BASE_TONNAGE*100",
+      "aggregation": "AVG"
+    },
+    "水位": {
+      "rule_id": "water_level_monitoring",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_WATER_LEVEL",
+      "aggregation": "AVG"
+    },
+    "坝上": {
+      "rule_id": "water_level_monitoring",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_WATER_LEVEL",
+      "aggregation": "AVG"
+    },
+    "坝下": {
+      "rule_id": "water_level_monitoring",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_WATER_LEVEL",
+      "aggregation": "AVG"
+    },
+    "水文": {
+      "rule_id": "water_level_monitoring",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_WATER_LEVEL",
+      "aggregation": "AVG"
+    },
+    "监测": {
+      "rule_id": "water_level_monitoring",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_WATER_LEVEL",
+      "aggregation": "AVG"
+    },
+    "流量": {
+      "rule_id": "flow_monitoring",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "INFLOW_FLOW",
+      "aggregation": "AVG"
+    },
+    "入库": {
+      "rule_id": "flow_monitoring",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "INFLOW_FLOW",
+      "aggregation": "AVG"
+    },
+    "出库": {
+      "rule_id": "flow_monitoring",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "INFLOW_FLOW",
+      "aggregation": "AVG"
+    },
+    "蓄水": {
+      "rule_id": "net_flow_balance",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "INFLOW_FLOW-OUTFLOW_FLOW",
+      "aggregation": "AVG"
+    },
+    "放水": {
+      "rule_id": "net_flow_balance",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "INFLOW_FLOW-OUTFLOW_FLOW",
+      "aggregation": "AVG"
+    },
+    "水位差": {
+      "rule_id": "water_level_difference",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_WATER_LEVEL-LOWER_WATER_LEVEL",
+      "aggregation": "AVG"
+    },
+    "落差": {
+      "rule_id": "water_level_difference",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_WATER_LEVEL-LOWER_WATER_LEVEL",
+      "aggregation": "AVG"
+    },
+    "坝上坝下": {
+      "rule_id": "water_level_difference",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_WATER_LEVEL-LOWER_WATER_LEVEL",
+      "aggregation": "AVG"
+    },
+    "过闸条件": {
+      "rule_id": "water_level_difference",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_WATER_LEVEL-LOWER_WATER_LEVEL",
+      "aggregation": "AVG"
+    },
+    "水位落差": {
+      "rule_id": "water_level_difference",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_WATER_LEVEL-LOWER_WATER_LEVEL",
+      "aggregation": "AVG"
+    },
+    "净流量": {
+      "rule_id": "net_flow_balance",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "INFLOW_FLOW-OUTFLOW_FLOW",
+      "aggregation": "AVG"
+    },
+    "流量平衡": {
+      "rule_id": "net_flow_balance",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "INFLOW_FLOW-OUTFLOW_FLOW",
+      "aggregation": "AVG"
+    },
+    "水量平衡": {
+      "rule_id": "net_flow_balance",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "INFLOW_FLOW-OUTFLOW_FLOW",
+      "aggregation": "AVG"
+    },
+    "预报": {
+      "rule_id": "forecast_ships_total",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_PRE_SHIPS+LOWER_PRE_SHIPS",
+      "aggregation": "SUM"
+    },
+    "到船": {
+      "rule_id": "forecast_ships_total",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_PRE_SHIPS+LOWER_PRE_SHIPS",
+      "aggregation": "SUM"
+    },
+    "通行压力": {
+      "rule_id": "forecast_ships_total",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_PRE_SHIPS+LOWER_PRE_SHIPS",
+      "aggregation": "SUM"
+    },
+    "预测": {
+      "rule_id": "forecast_ships_total",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_PRE_SHIPS+LOWER_PRE_SHIPS",
+      "aggregation": "SUM"
+    },
+    "船舶预报": {
+      "rule_id": "forecast_ships_total",
+      "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+      "field": "UPPER_PRE_SHIPS+LOWER_PRE_SHIPS",
+      "aggregation": "SUM"
+    },
+    "待闸时长": {
+      "rule_id": "waiting_time_efficiency",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "EXTRACT(EPOCH FROM (PASS_TIME - WAIT_TIME))/3600",
+      "aggregation": "AVG"
+    },
+    "等待时间": {
+      "rule_id": "waiting_time_efficiency",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "EXTRACT(EPOCH FROM (PASS_TIME - WAIT_TIME))/3600",
+      "aggregation": "AVG"
+    },
+    "通行效率": {
+      "rule_id": "waiting_time_efficiency",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "EXTRACT(EPOCH FROM (PASS_TIME - WAIT_TIME))/3600",
+      "aggregation": "AVG"
+    },
+    "调度效率": {
+      "rule_id": "waiting_time_efficiency",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "EXTRACT(EPOCH FROM (PASS_TIME - WAIT_TIME))/3600",
+      "aggregation": "AVG"
+    },
+    "时间成本": {
+      "rule_id": "waiting_time_efficiency",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "EXTRACT(EPOCH FROM (PASS_TIME - WAIT_TIME))/3600",
+      "aggregation": "AVG"
+    },
+    "水深": {
+      "rule_id": "navigation_depth_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_MIN_WATER_DEEPTH_CZ",
+      "field": "WATER_MIN_DEEPTH_YHDK",
+      "aggregation": "MIN"
+    },
+    "航道": {
+      "rule_id": "navigation_depth_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_MIN_WATER_DEEPTH_CZ",
+      "field": "WATER_MIN_DEEPTH_YHDK",
+      "aggregation": "MIN"
+    },
+    "通航": {
+      "rule_id": "navigation_depth_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_MIN_WATER_DEEPTH_CZ",
+      "field": "WATER_MIN_DEEPTH_YHDK",
+      "aggregation": "MIN"
+    },
+    "安全": {
+      "rule_id": "navigation_depth_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_MIN_WATER_DEEPTH_CZ",
+      "field": "WATER_MIN_DEEPTH_YHDK",
+      "aggregation": "MIN"
+    },
+    "最小水深": {
+      "rule_id": "navigation_depth_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_MIN_WATER_DEEPTH_CZ",
+      "field": "WATER_MIN_DEEPTH_YHDK",
+      "aggregation": "MIN"
+    },
+    "船舶尺寸": {
+      "rule_id": "vessel_dimensions_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "VESSEL_LENGTH",
+      "aggregation": "AVG"
+    },
+    "船长": {
+      "rule_id": "vessel_dimensions_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "VESSEL_LENGTH",
+      "aggregation": "AVG"
+    },
+    "船宽": {
+      "rule_id": "vessel_dimensions_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "VESSEL_LENGTH",
+      "aggregation": "AVG"
+    },
+    "规模分布": {
+      "rule_id": "vessel_dimensions_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "VESSEL_LENGTH",
+      "aggregation": "AVG"
+    },
+    "尺度": {
+      "rule_id": "vessel_dimensions_analysis",
+      "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+      "field": "VESSEL_LENGTH",
+      "aggregation": "AVG"
+    }
+  },
+  "filters": {
+    "上下行方向": {
+      "field": "PASS_WAY",
+      "options": [
+        "上行",
+        "下行"
+      ]
+    },
+    "过闸状态": {
+      "field": "CURRSTATE_NAME",
+      "options": [
+        "已过闸=4",
+        "待闸",
+        "调度中"
+      ]
+    },
+    "船舶类型": {
+      "field": "SHIP_TYPE_NAME",
+      "options": [
+        "货船",
+        "客船",
+        "油船",
+        "集装箱船"
+      ]
+    },
+    "货物类型": {
+      "field": "CARGO_TYPE_NAME",
+      "options": [
+        "煤炭",
+        "矿石",
+        "粮食",
+        "集装箱",
+        "油品"
+      ]
+    },
+    "统计时点": {
+      "field": "STATISTICS_PERIOD",
+      "options": [
+        "8时",
+        "14时",
+        "20时"
+      ]
+    },
+    "航段": {
+      "field": [
+        "WATER_MIN_DEEPTH_YHDK",
+        "WATER_MIN_DEEPTH_GJHK"
+      ],
+      "options": [
+        "长洲船闸下引航道口~桂江河口",
+        "桂江河口~界首"
+      ]
+    },
+    "载重范围": {
+      "field": "CASE WHEN CAST(TONNAGE AS FLOAT) < 1000 THEN '小型' WHEN CAST(TONNAGE AS FLOAT) < 5000 THEN '中型' ELSE '大型' END",
+      "options": [
+        "小型(<1000吨)",
+        "中型(1000-5000吨)",
+        "大型(>5000吨)"
+      ]
+    }
+  },
+  "dimensions": {}
+}

@@ -1,0 +1,30 @@
+{
+  "templates": [
+    {
+      "id": "745eb11b-48bb-4a3f-abb9-498ccc7f7173",
+      "name": "测试模板",
+      "description": "这是一个测试模板",
+      "visibility": "public",
+      "question": "",
+      "ast": {
+        "type": "query",
+        "object": "船舶",
+        "metric": "数量"
+      },
+      "sql": "SELECT COUNT(*) FROM ships",
+      "frontend_params": {
+        "object": "船舶",
+        "metric": "数量"
+      },
+      "created_at": "2025-10-13T15:26:49.411794",
+      "updated_at": "2025-10-13T15:26:49.411819",
+      "created_by": "system",
+      "tags": [],
+      "usage_count": 0
+    }
+  ],
+  "metadata": {
+    "created_at": "2025-10-13T15:25:21.396699",
+    "version": "1.0"
+  }
+}

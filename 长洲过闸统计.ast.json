@@ -1,0 +1,149 @@
+{
+  "dialect": "dm",
+  "meta": {
+    "changes": [],
+    "errors": [],
+    "normalized_sql": "",
+    "source_hash": "b9a107296fd858a9825ce293821f80dc31abb346765a5247dc8177f8094b3053"
+  },
+  "statements": [
+    {
+      "distinct": false,
+      "from": {
+        "relations": []
+      },
+      "group_by": null,
+      "having": null,
+      "limit": null,
+      "order_by": null,
+      "projections": [
+        {
+          "repr": "YESTERDAY",
+          "type": "Raw"
+        },
+        {
+          "repr": "SHIP_NUM",
+          "type": "Raw"
+        },
+        {
+          "alias": "",
+          "args": [],
+          "name": "TO_CHAR",
+          "type": "Func"
+        },
+        {
+          "alias": "",
+          "args": [],
+          "name": "TO_CHAR",
+          "type": "Func"
+        },
+        {
+          "alias": "",
+          "args": [],
+          "name": "TO_CHAR",
+          "type": "Func"
+        },
+        {
+          "repr": "YESTERDAY15",
+          "type": "Raw"
+        },
+        {
+          "repr": "DZ_SHIP_NUM",
+          "type": "Raw"
+        },
+        {
+          "alias": "",
+          "args": [],
+          "name": "CASE",
+          "type": "Func"
+        },
+        {
+          "alias": "",
+          "args": [],
+          "name": "CASE",
+          "type": "Func"
+        },
+        {
+          "query": {
+            "distinct": false,
+            "from": {
+              "relations": []
+            },
+            "group_by": null,
+            "having": null,
+            "limit": {
+              "count": null,
+              "offset": null
+            },
+            "order_by": [
+              {
+                "direction": "DESC",
+                "expr": {
+                  "alias": "UPDATE_TIME",
+                  "name": "UPDATE_TIME",
+                  "star": false,
+                  "type": "Column"
+                },
+                "nulls": null
+              }
+            ],
+            "projections": [
+              {
+                "alias": "",
+                "args": [],
+                "name": "EXTRACT",
+                "type": "Func"
+              }
+            ],
+            "type": "Select",
+            "where": {
+              "repr": "WHERE UPDATE_TIME >= (CURRENT_DATE + INTERVAL '-1' DAY) AND UPDATE_TIME < CURRENT_DATE",
+              "type": "Raw"
+            }
+          },
+          "type": "Subquery"
+        },
+        {
+          "query": {
+            "distinct": false,
+            "from": {
+              "relations": []
+            },
+            "group_by": null,
+            "having": null,
+            "limit": {
+              "count": null,
+              "offset": null
+            },
+            "order_by": [
+              {
+                "direction": "DESC",
+                "expr": {
+                  "alias": "UPDATE_TIME",
+                  "name": "UPDATE_TIME",
+                  "star": false,
+                  "type": "Column"
+                },
+                "nulls": null
+              }
+            ],
+            "projections": [
+              {
+                "alias": "",
+                "args": [],
+                "name": "EXTRACT",
+                "type": "Func"
+              }
+            ],
+            "type": "Select",
+            "where": null
+          },
+          "type": "Subquery"
+        }
+      ],
+      "type": "Select",
+      "where": null
+    }
+  ],
+  "type": "Program"
+}

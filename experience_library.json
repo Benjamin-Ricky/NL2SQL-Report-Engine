@@ -1,0 +1,269 @@
+{
+    "experience_rules": [
+      {
+        "rule_id": "shiplock_passage_count",
+        "category": "核心指标",
+        "business_description": "统计通过船闸的船舶数量，是船闸运营的核心指标，反映船闸的通行能力和繁忙程度",
+        "semantic_keywords": ["船舶数量", "通行", "过闸", "艘次", "统计"],
+        "business_context": "船闸通行统计",
+        "mapping": {
+          "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+          "aggregation": "COUNT"
+        },
+        "recommended_dimensions": ["过闸状态", "上下行方向"],
+        "related_conditions": [
+          {
+            "dimension": "上下行方向",
+            "field": "PASS_WAY",
+            "options": ["上行", "下行"]
+          },
+          {
+            "dimension": "过闸状态",
+            "field": "CURRSTATE_NAME",
+            "options": ["已过闸=4", "待闸", "调度中"]
+          }
+        ],
+        "notes": "统计过闸船舶数量时，通常需要区分上下行；若问题未提及，可提示用户选择（仅上行/仅下行/合并航向）。"
+      },
+      {
+        "rule_id": "waiting_ships_analysis",
+        "category": "等待情况",
+        "business_description": "分析等待过闸的船舶数量，反映船闸的拥堵情况和调度压力",
+        "semantic_keywords": ["等待", "待闸", "排队", "拥堵", "调度"],
+        "business_context": "船闸等待分析",
+        "mapping": {
+          "table": "ZH_DWS.DWS_SHIPLOCK_WAIT_INFO_STAT",
+          "field": "NUM_QUEUE_U+NUM_QUEUE_D",
+          "aggregation": "SUM"
+        },
+        "recommended_dimensions": ["年份", "季度", "日"],
+        "related_conditions": [
+          {
+            "dimension": "上下行方向",
+            "field": ["NUM_QUEUE_U", "NUM_QUEUE_D"],
+            "options": ["上行待闸", "下行待闸"]
+          }
+        ],
+        "notes": "待闸船舶数一般需要区分上行/下行，也可以汇总。"
+      },
+      {
+        "rule_id": "cargo_tonnage_analysis",
+        "category": "载重分析",
+        "business_description": "分析船舶载重情况，包括总载重、货物载重等，反映船闸的货运能力和经济价值",
+        "semantic_keywords": ["载重", "货物", "吨位", "运输能力", "经济价值"],
+        "business_context": "船舶载重统计",
+        "mapping": {
+          "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+          "field": "TONNAGE",
+          "aggregation": "SUM"
+        },
+        "recommended_dimensions": ["船舶类型", "货物类型", "上下行方向"],
+        "related_conditions": [
+          {
+            "dimension": "船舶类型",
+            "field": "SHIP_TYPE_NAME",
+            "options": ["货船", "客船", "油船", "集装箱船"]
+          },
+          {
+            "dimension": "货物类型",
+            "field": "CARGO_TYPE_NAME",
+            "options": ["煤炭", "矿石", "粮食", "集装箱", "油品"]
+          },
+          {
+            "dimension": "上下行方向",
+            "field": "PASS_WAY",
+            "options": ["上行", "下行"]
+          }
+        ],
+        "notes": "载重分析时建议区分船舶类型和货物类型，可以计算平均载重、载重率等指标。"
+      },
+      {
+        "rule_id": "ship_loading_efficiency",
+        "category": "船舶规模",
+        "business_description": "分析船舶的装载效率和规模，通过载重率等指标评估船舶的利用效率",
+        "semantic_keywords": ["装载效率", "载重率", "船舶规模", "利用率", "效率"],
+        "business_context": "船舶效率分析",
+        "mapping": {
+          "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+          "field": "TONNAGE/BASE_TONNAGE*100",
+          "aggregation": "AVG"
+        },
+        "recommended_dimensions": ["船舶类型", "时间段"],
+        "related_conditions": [
+          {
+            "dimension": "船舶类型",
+            "field": "SHIP_TYPE_NAME",
+            "options": ["货船", "客船", "油船", "集装箱船"]
+          }
+        ],
+        "notes": "载重率=实际载重吨/船舶总吨*100%，反映船舶装载效率。"
+      },
+      {
+        "rule_id": "water_level_monitoring",
+        "category": "水文监测",
+        "business_description": "监测船闸上下游水位变化，是影响船闸运行和船舶通航的重要水文指标",
+        "semantic_keywords": ["水位", "坝上", "坝下", "水文", "监测"],
+        "business_context": "水位监测分析",
+        "mapping": {
+          "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+          "field": "UPPER_WATER_LEVEL",
+          "aggregation": "AVG"
+        },
+        "recommended_dimensions": ["时间段", "统计时点"],
+        "related_conditions": [
+          {
+            "dimension": "统计时点",
+            "field": "STATISTICS_PERIOD",
+            "options": ["8时", "14时", "20时"]
+          }
+        ],
+        "notes": "水位监测通常按时点统计，可计算水位差(坝上-坝下)反映水位落差。"
+      },
+      {
+        "rule_id": "flow_monitoring",
+        "category": "流量监测",
+        "business_description": "监测水库的入库和出库流量，反映水库的蓄放水情况和水资源调度",
+        "semantic_keywords": ["流量", "入库", "出库", "蓄水", "放水", "调度"],
+        "business_context": "流量监测分析",
+        "mapping": {
+          "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+          "field": "INFLOW_FLOW",
+          "aggregation": "AVG"
+        },
+        "recommended_dimensions": ["时间段", "统计时点"],
+        "related_conditions": [
+          {
+            "dimension": "统计时点",
+            "field": "STATISTICS_PERIOD",
+            "options": ["8时", "14时", "20时"]
+          }
+        ],
+        "notes": "流量监测可计算入库出库流量差，反映水库蓄放水情况。"
+      },
+      {
+        "rule_id": "water_level_difference",
+        "category": "复合指标",
+        "business_description": "计算坝上坝下水位差，反映船闸的水位落差，是影响船舶过闸条件的关键指标",
+        "semantic_keywords": ["水位差", "落差", "坝上坝下", "过闸条件", "水位落差"],
+        "business_context": "水位差异分析",
+        "mapping": {
+          "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+          "field": "UPPER_WATER_LEVEL-LOWER_WATER_LEVEL",
+          "aggregation": "AVG"
+        },
+        "recommended_dimensions": ["时间段"],
+        "related_conditions": [],
+        "notes": "水位落差=坝上水位-坝下水位，反映船闸水位差，影响过闸条件。"
+      },
+      {
+        "rule_id": "net_flow_balance",
+        "category": "复合指标",
+        "business_description": "计算净流量平衡，通过入库流量减去出库流量，反映水库的蓄放水平衡状态",
+        "semantic_keywords": ["净流量", "流量平衡", "蓄水", "放水", "水量平衡"],
+        "business_context": "流量平衡分析",
+        "mapping": {
+          "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+          "field": "INFLOW_FLOW-OUTFLOW_FLOW",
+          "aggregation": "AVG"
+        },
+        "recommended_dimensions": ["时间段"],
+        "related_conditions": [],
+        "notes": "净流量=入库流量-出库流量，正值表示蓄水，负值表示放水。"
+      },
+      {
+        "rule_id": "forecast_ships_total",
+        "category": "复合指标",
+        "business_description": "统计预报到达的船舶总数，包括上行和下行预报船舶，反映未来的通行压力",
+        "semantic_keywords": ["预报", "到船", "通行压力", "预测", "船舶预报"],
+        "business_context": "船舶预报分析",
+        "mapping": {
+          "table": "ZH_ADS.ADS_HYDROLOGICAL_REAL_TIME_DATA",
+          "field": "UPPER_PRE_SHIPS+LOWER_PRE_SHIPS",
+          "aggregation": "SUM"
+        },
+        "recommended_dimensions": ["时间段"],
+        "related_conditions": [
+          {
+            "dimension": "上下行方向",
+            "field": ["UPPER_PRE_SHIPS", "LOWER_PRE_SHIPS"],
+            "options": ["上行预报", "下行预报"]
+          }
+        ],
+        "notes": "预报船舶总数=上行预报+下行预报，反映未来船舶通行压力。"
+      },
+      {
+        "rule_id": "waiting_time_efficiency",
+        "category": "时间效率",
+        "business_description": "分析船舶的待闸时长，反映船闸的通行效率和调度水平",
+        "semantic_keywords": ["待闸时长", "等待时间", "通行效率", "调度效率", "时间成本"],
+        "business_context": "通行效率分析",
+        "mapping": {
+          "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+          "field": "EXTRACT(EPOCH FROM (PASS_TIME - WAIT_TIME))/3600",
+          "aggregation": "AVG"
+        },
+        "recommended_dimensions": ["上下行方向", "船舶类型", "时间段"],
+        "related_conditions": [
+          {
+            "dimension": "上下行方向",
+            "field": "PASS_WAY",
+            "options": ["上行", "下行"]
+          },
+          {
+            "dimension": "船舶类型",
+            "field": "SHIP_TYPE_NAME",
+            "options": ["货船", "客船", "油船", "集装箱船"]
+          }
+        ],
+        "notes": "待闸时长=过闸时间-待闸时间，单位小时，反映船闸通行效率。"
+      },
+      {
+        "rule_id": "navigation_depth_analysis",
+        "category": "航道水深",
+        "business_description": "监测航道的最小水深，是保障船舶安全通航的重要指标，影响通航能力",
+        "semantic_keywords": ["水深", "航道", "通航", "安全", "最小水深"],
+        "business_context": "航道安全分析",
+        "mapping": {
+          "table": "ZH_DWS.DWS_SHIPLOCK_MIN_WATER_DEEPTH_CZ",
+          "field": "WATER_MIN_DEEPTH_YHDK",
+          "aggregation": "MIN"
+        },
+        "recommended_dimensions": ["航段", "时间段"],
+        "related_conditions": [
+          {
+            "dimension": "航段",
+            "field": ["WATER_MIN_DEEPTH_YHDK", "WATER_MIN_DEEPTH_GJHK"],
+            "options": ["长洲船闸下引航道口~桂江河口", "桂江河口~界首"]
+          }
+        ],
+        "notes": "最小水深影响船舶通航能力，需要关注不同航段的水深变化。"
+      },
+      {
+        "rule_id": "vessel_dimensions_analysis",
+        "category": "船舶尺度",
+        "business_description": "分析船舶的尺寸规格，包括船长、船宽等，了解过闸船舶的规模分布特征",
+        "semantic_keywords": ["船舶尺寸", "船长", "船宽", "规模分布", "尺度"],
+        "business_context": "船舶规模分析",
+        "mapping": {
+          "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+          "field": "VESSEL_LENGTH",
+          "aggregation": "AVG"
+        },
+        "recommended_dimensions": ["船舶类型", "载重范围"],
+        "related_conditions": [
+          {
+            "dimension": "船舶类型",
+            "field": "SHIP_TYPE_NAME",
+            "options": ["货船", "客船", "油船", "集装箱船"]
+          },
+          {
+            "dimension": "载重范围",
+            "field": "CASE WHEN CAST(TONNAGE AS FLOAT) < 1000 THEN '小型' WHEN CAST(TONNAGE AS FLOAT) < 5000 THEN '中型' ELSE '大型' END",
+            "options": ["小型(<1000吨)", "中型(1000-5000吨)", "大型(>5000吨)"]
+          }
+        ],
+        "notes": "船舶尺度分析有助于了解过闸船舶规模分布，可按载重范围分类统计。"
+      }
+    ]
+  }
+  

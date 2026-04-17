@@ -1,0 +1,63 @@
+{
+  "rules": [
+    {
+      "task_id": "task-1",
+      "query_field": "过闸时间",
+      "matched_columns": [
+        {
+          "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+          "name": "PASS_TIME",
+          "comment": "船舶过闸时间"
+        },
+        {
+          "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+          "name": "CURRSTATE_NAME",
+          "comment": "当前状态，4表示已过闸"
+        }
+      ],
+      "reason": "auto-step-1"
+    },
+    {
+      "task_id": "caliber-1",
+      "query_field": "caliber_options",
+      "matched_columns": [
+        {
+          "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+          "name": "SHIP_ID",
+          "comment": "船舶唯一标识ID"
+        },
+        {
+          "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+          "name": "PASS_TIME",
+          "comment": "船舶过闸时间"
+        },
+        {
+          "table": "ZH_DWS.DWS_SHIPLOCK_DATA",
+          "name": "STATION_ID",
+          "comment": "船闸站点ID，CZ表示长洲船闸"
+        },
+        {
+          "table": "ZH_DWS.DWS_SHIPLOCK_WAIT_INFO_STAT",
+          "name": "STAT_DATE",
+          "comment": "统计日期"
+        },
+        {
+          "table": "ZH_DWS.DWS_SHIPLOCK_WAIT_INFO_STAT",
+          "name": "SNID",
+          "comment": "站点编号，CZ表示长洲"
+        },
+        {
+          "table": "ZH_ADS.ADS_SHIPLOCK_DATA_DZ_JOB",
+          "name": "TJ_DATE",
+          "comment": "统计日期"
+        },
+        {
+          "table": "ZH_ADS.ADS_SHIPLOCK_DATA_DZ_JOB",
+          "name": "SHIPLOCK_CODE",
+          "comment": "船闸编码，CZ表示长洲船闸"
+        }
+      ],
+      "reason": "caliber-round"
+    }
+  ]
+}

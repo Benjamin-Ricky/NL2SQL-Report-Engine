@@ -1,0 +1,510 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/unified_sql_ast.schema.json",
+  "title": "Unified SQL AST",
+  "type": "object",
+  "required": ["type", "statements"],
+  "properties": {
+    "type": { "const": "Program" },
+    "dialect": { "type": "string", "description": "original dialect hint if known" },
+    "statements": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Statement" }
+    },
+    "meta": {
+      "type": "object",
+      "properties": {
+        "normalized_sql": { "type": "string" },
+        "source_hash": { "type": "string" },
+        "errors": { "type": "array", "items": { "type": "string" } },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": { "type": "string" },
+              "to": { "type": "string" },
+              "reason": { "type": "string" }
+            },
+            "required": ["from", "to"]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "Statement": {
+      "oneOf": [
+        { "$ref": "#/$defs/SelectStmt" },
+        { "$ref": "#/$defs/InsertStmt" },
+        { "$ref": "#/$defs/CreateTableStmt" },
+        { "$ref": "#/$defs/CTEStmt" },
+        { "$ref": "#/$defs/AlterTableStmt" },
+        { "$ref": "#/$defs/CommentOnStmt" },
+        { "$ref": "#/$defs/Raw" }
+      ]
+    },
+    "CTEStmt": {
+      "type": "object",
+      "required": ["type", "with", "body"],
+      "properties": {
+        "type": { "const": "CTE" },
+        "with": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/CTEDef" }
+        },
+        "body": { "$ref": "#/$defs/Statement" }
+      }
+    },
+    "CTEDef": {
+      "type": "object",
+      "required": ["name", "query"],
+      "properties": {
+        "name": { "type": "string" },
+        "columns": { "type": "array", "items": { "type": "string" } },
+        "query": { "$ref": "#/$defs/SelectStmt" },
+        "recursive": { "type": "boolean" }
+      }
+    },
+    "SelectStmt": {
+      "type": "object",
+      "required": ["type", "projections"],
+      "properties": {
+        "type": { "const": "Select" },
+        "distinct": { "type": "boolean" },
+        "projections": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Expr" }
+        },
+        "from": { "$ref": "#/$defs/From" },
+        "where": { "$ref": "#/$defs/Expr" },
+        "group_by": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Expr" }
+        },
+        "having": { "$ref": "#/$defs/Expr" },
+        "qualify": { "$ref": "#/$defs/Expr" },
+        "window": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/WindowDef" }
+        },
+        "order_by": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/OrderItem" }
+        },
+        "limit": { "$ref": "#/$defs/Limit" },
+        "set_op": { "$ref": "#/$defs/SetOp" }
+      }
+    },
+    "InsertStmt": {
+      "type": "object",
+      "required": ["type", "table", "source"],
+      "properties": {
+        "type": { "const": "Insert" },
+        "overwrite": { "type": "boolean" },
+        "table": { "$ref": "#/$defs/TableRef" },
+        "columns": { "type": "array", "items": { "type": "string" } },
+        "source": {
+          "oneOf": [
+            { "$ref": "#/$defs/SelectStmt" },
+            { "type": "array", "items": { "$ref": "#/$defs/Expr" } }
+          ]
+        }
+      }
+    },
+    "CreateTableStmt": {
+      "type": "object",
+      "required": ["type", "table"],
+      "properties": {
+        "type": { "const": "CreateTable" },
+        "if_not_exists": { "type": "boolean" },
+        "table": { "$ref": "#/$defs/TableRef" },
+        "columns": { "type": "array", "items": { "$ref": "#/$defs/ColumnDef" } },
+        "partition_by": { "type": "array", "items": { "$ref": "#/$defs/Expr" } },
+        "cluster_by": { "type": "array", "items": { "$ref": "#/$defs/Expr" } },
+        "properties": { "type": "object", "additionalProperties": { "type": "string" } },
+        "as_select": { "$ref": "#/$defs/SelectStmt" }
+      }
+    },
+    "AlterTableStmt": {
+      "type": "object",
+      "required": ["type", "table", "actions"],
+      "properties": {
+        "type": { "const": "AlterTable" },
+        "table": { "$ref": "#/$defs/TableRef" },
+        "actions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AlterAction" }
+        }
+      }
+    },
+    "AlterAction": {
+      "oneOf": [
+        { "$ref": "#/$defs/AddColumnAction" },
+        { "$ref": "#/$defs/DropColumnAction" },
+        { "$ref": "#/$defs/ModifyColumnAction" },
+        { "$ref": "#/$defs/AddConstraintAction" },
+        { "$ref": "#/$defs/Raw" }
+      ]
+    },
+    "AddColumnAction": {
+      "type": "object",
+      "required": ["type", "column"],
+      "properties": {
+        "type": { "const": "AddColumn" },
+        "column": { "$ref": "#/$defs/ColumnDef" }
+      }
+    },
+    "DropColumnAction": {
+      "type": "object",
+      "required": ["type", "name"],
+      "properties": {
+        "type": { "const": "DropColumn" },
+        "name": { "type": "string" }
+      }
+    },
+    "ModifyColumnAction": {
+      "type": "object",
+      "required": ["type", "column"],
+      "properties": {
+        "type": { "const": "ModifyColumn" },
+        "column": { "$ref": "#/$defs/ColumnDef" }
+      }
+    },
+    "AddConstraintAction": {
+      "type": "object",
+      "required": ["type", "name", "definition"],
+      "properties": {
+        "type": { "const": "AddConstraint" },
+        "name": { "type": "string" },
+        "definition": { "type": "string" }
+      }
+    },
+    "CommentOnStmt": {
+      "type": "object",
+      "required": ["type", "target", "name", "comment"],
+      "properties": {
+        "type": { "const": "CommentOn" },
+        "target": { "enum": ["Column", "Table"] },
+        "name": { "type": "string", "description": "Fully qualified like: TABLE or TABLE.COLUMN" },
+        "comment": { "type": "string" }
+      }
+    },
+    "ColumnDef": {
+      "type": "object",
+      "required": ["name", "data_type"],
+      "properties": {
+        "name": { "type": "string" },
+        "data_type": { "type": "string" },
+        "nullable": { "type": "boolean" },
+        "default": { "$ref": "#/$defs/Expr" },
+        "comment": { "type": "string" }
+      }
+    },
+    "From": {
+      "type": "object",
+      "required": ["relations"],
+      "properties": {
+        "relations": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "$ref": "#/$defs/TableRef" },
+              { "$ref": "#/$defs/Join" },
+              { "$ref": "#/$defs/SubqueryRef" }
+            ]
+          }
+        }
+      }
+    },
+    "Join": {
+      "type": "object",
+      "required": ["type", "left", "right"],
+      "properties": {
+        "type": {
+          "enum": ["InnerJoin", "LeftJoin", "RightJoin", "FullJoin", "CrossJoin", "SemiJoin", "AntiJoin", "NaturalJoin"]
+        },
+        "left": {
+          "oneOf": [
+            { "$ref": "#/$defs/TableRef" },
+            { "$ref": "#/$defs/SubqueryRef" },
+            { "$ref": "#/$defs/Join" }
+          ]
+        },
+        "right": {
+          "oneOf": [
+            { "$ref": "#/$defs/TableRef" },
+            { "$ref": "#/$defs/SubqueryRef" }
+          ]
+        },
+        "on": { "$ref": "#/$defs/Expr" },
+        "using": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "SubqueryRef": {
+      "type": "object",
+      "required": ["type", "subquery"],
+      "properties": {
+        "type": { "const": "SubqueryRef" },
+        "alias": { "type": "string" },
+        "subquery": { "$ref": "#/$defs/SelectStmt" }
+      }
+    },
+    "TableRef": {
+      "type": "object",
+      "required": ["type", "name"],
+      "properties": {
+        "type": { "const": "Table" },
+        "name": { "type": "string", "description": "possibly qualified: db.schema.table" },
+        "alias": { "type": "string" }
+      }
+    },
+    "OrderItem": {
+      "type": "object",
+      "required": ["expr"],
+      "properties": {
+        "expr": { "$ref": "#/$defs/Expr" },
+        "direction": { "enum": ["ASC", "DESC"] },
+        "nulls": { "enum": ["FIRST", "LAST"] }
+      }
+    },
+    "Limit": {
+      "type": "object",
+      "properties": {
+        "count": { "$ref": "#/$defs/Expr" },
+        "offset": { "$ref": "#/$defs/Expr" }
+      }
+    },
+    "SetOp": {
+      "type": "object",
+      "required": ["op", "right"],
+      "properties": {
+        "op": { "enum": ["UNION", "UNION ALL", "INTERSECT", "EXCEPT"] },
+        "right": { "$ref": "#/$defs/SelectStmt" }
+      }
+    },
+    "WindowDef": {
+      "type": "object",
+      "required": ["name", "spec"],
+      "properties": {
+        "name": { "type": "string" },
+        "spec": { "$ref": "#/$defs/WindowSpec" }
+      }
+    },
+    "WindowSpec": {
+      "type": "object",
+      "properties": {
+        "partition_by": { "type": "array", "items": { "$ref": "#/$defs/Expr" } },
+        "order_by": { "type": "array", "items": { "$ref": "#/$defs/OrderItem" } },
+        "frame": { "$ref": "#/$defs/WindowFrame" }
+      }
+    },
+    "WindowFrame": {
+      "type": "object",
+      "properties": {
+        "unit": { "enum": ["ROWS", "RANGE", "GROUPS"] },
+        "start": { "$ref": "#/$defs/FrameBound" },
+        "end": { "$ref": "#/$defs/FrameBound" }
+      }
+    },
+    "FrameBound": {
+      "type": "object",
+      "properties": {
+        "type": { "enum": ["UNBOUNDED_PRECEDING", "CURRENT_ROW", "PRECEDING", "FOLLOWING", "UNBOUNDED_FOLLOWING"] },
+        "value": { "$ref": "#/$defs/Expr" }
+      }
+    },
+    "Expr": {
+      "oneOf": [
+        { "$ref": "#/$defs/Column" },
+        { "$ref": "#/$defs/Literal" },
+        { "$ref": "#/$defs/Func" },
+        { "$ref": "#/$defs/Binary" },
+        { "$ref": "#/$defs/Unary" },
+        { "$ref": "#/$defs/Case" },
+        { "$ref": "#/$defs/Cast" },
+        { "$ref": "#/$defs/Between" },
+        { "$ref": "#/$defs/In" },
+        { "$ref": "#/$defs/Like" },
+        { "$ref": "#/$defs/Exists" },
+        { "$ref": "#/$defs/SubqueryExpr" },
+        { "$ref": "#/$defs/Array" },
+        { "$ref": "#/$defs/Struct" },
+        { "$ref": "#/$defs/Raw" }
+      ]
+    },
+    "Column": {
+      "type": "object",
+      "required": ["type", "name"],
+      "properties": {
+        "type": { "const": "Column" },
+        "name": { "type": "string", "description": "possibly qualified: tbl.col" },
+        "alias": { "type": "string" },
+        "star": { "type": "boolean" }
+      }
+    },
+    "Literal": {
+      "type": "object",
+      "required": ["type", "kind", "value"],
+      "properties": {
+        "type": { "const": "Literal" },
+        "kind": { "enum": ["string", "int", "float", "decimal", "bool", "null", "date", "timestamp", "interval", "unknown"] },
+        "value": { "type": ["string", "number", "boolean", "null"] }
+      }
+    },
+    "Func": {
+      "type": "object",
+      "required": ["type", "name"],
+      "properties": {
+        "type": { "const": "Func" },
+        "name": { "type": "string" },
+        "args": { "type": "array", "items": { "$ref": "#/$defs/Expr" } },
+        "distinct": { "type": "boolean" },
+        "over": { "$ref": "#/$defs/WindowSpec" },
+        "alias": { "type": "string" }
+      }
+    },
+    "Binary": {
+      "type": "object",
+      "required": ["type", "op", "left", "right"],
+      "properties": {
+        "type": { "const": "Binary" },
+        "op": { "type": "string" },
+        "left": { "$ref": "#/$defs/Expr" },
+        "right": { "$ref": "#/$defs/Expr" },
+        "alias": { "type": "string" }
+      }
+    },
+    "Unary": {
+      "type": "object",
+      "required": ["type", "op", "operand"],
+      "properties": {
+        "type": { "const": "Unary" },
+        "op": { "type": "string" },
+        "operand": { "$ref": "#/$defs/Expr" },
+        "alias": { "type": "string" }
+      }
+    },
+    "Case": {
+      "type": "object",
+      "required": ["type", "whens"],
+      "properties": {
+        "type": { "const": "Case" },
+        "base": { "$ref": "#/$defs/Expr" },
+        "whens": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["when", "then"],
+            "properties": {
+              "when": { "$ref": "#/$defs/Expr" },
+              "then": { "$ref": "#/$defs/Expr" }
+            }
+          }
+        },
+        "else": { "$ref": "#/$defs/Expr" },
+        "alias": { "type": "string" }
+      }
+    },
+    "Cast": {
+      "type": "object",
+      "required": ["type", "expr", "to"],
+      "properties": {
+        "type": { "const": "Cast" },
+        "expr": { "$ref": "#/$defs/Expr" },
+        "to": { "type": "string" },
+        "alias": { "type": "string" }
+      }
+    },
+    "Between": {
+      "type": "object",
+      "required": ["type", "expr", "low", "high"],
+      "properties": {
+        "type": { "const": "Between" },
+        "expr": { "$ref": "#/$defs/Expr" },
+        "low": { "$ref": "#/$defs/Expr" },
+        "high": { "$ref": "#/$defs/Expr" },
+        "negated": { "type": "boolean" }
+      }
+    },
+    "In": {
+      "type": "object",
+      "required": ["type", "expr", "set"],
+      "properties": {
+        "type": { "const": "In" },
+        "expr": { "$ref": "#/$defs/Expr" },
+        "set": {
+          "oneOf": [
+            { "type": "array", "items": { "$ref": "#/$defs/Expr" } },
+            { "$ref": "#/$defs/SubqueryExpr" }
+          ]
+        },
+        "negated": { "type": "boolean" }
+      }
+    },
+    "Like": {
+      "type": "object",
+      "required": ["type", "expr", "pattern"],
+      "properties": {
+        "type": { "const": "Like" },
+        "expr": { "$ref": "#/$defs/Expr" },
+        "pattern": { "$ref": "#/$defs/Expr" },
+        "negated": { "type": "boolean" }
+      }
+    },
+    "Exists": {
+      "type": "object",
+      "required": ["type", "subquery"],
+      "properties": {
+        "type": { "const": "Exists" },
+        "subquery": { "$ref": "#/$defs/SubqueryExpr" },
+        "negated": { "type": "boolean" }
+      }
+    },
+    "SubqueryExpr": {
+      "type": "object",
+      "required": ["type", "query"],
+      "properties": {
+        "type": { "const": "Subquery" },
+        "query": { "$ref": "#/$defs/SelectStmt" }
+      }
+    },
+    "Array": {
+      "type": "object",
+      "required": ["type", "elements"],
+      "properties": {
+        "type": { "const": "Array" },
+        "elements": { "type": "array", "items": { "$ref": "#/$defs/Expr" } },
+        "alias": { "type": "string" }
+      }
+    },
+    "Struct": {
+      "type": "object",
+      "required": ["type", "fields"],
+      "properties": {
+        "type": { "const": "Struct" },
+        "fields": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "value"],
+            "properties": {
+              "name": { "type": "string" },
+              "value": { "$ref": "#/$defs/Expr" }
+            }
+          }
+        },
+        "alias": { "type": "string" }
+      }
+    },
+    "Raw": {
+      "type": "object",
+      "required": ["type", "repr"],
+      "properties": {
+        "type": { "const": "Raw" },
+        "repr": { "type": "string", "description": "fallback S-expression or original text of unsupported node" },
+        "alias": { "type": "string" }
+      }
+    }
+  }
+}

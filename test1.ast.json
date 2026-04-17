@@ -1,0 +1,194 @@
+{
+  "type": "Program",
+  "dialect": "dm",
+  "statements": [
+    {
+      "type": "Select",
+      "distinct": false,
+      "projections": [
+        {
+          "type": "Func",
+          "name": "TO_CHAR",
+          "args": [
+            {
+              "type": "Column", 
+              "name": "PASS_TIME"
+            },
+            {
+              "type": "Literal",
+              "kind": "string",
+              "value": "yyyy-MM"
+            }
+          ],
+          "alias": "month_group"
+        },
+        {
+          "type": "Func",
+          "name": "COUNT",
+          "args": [
+            {
+              "type": "Column",
+              "name": "SHIP_ID"
+            }
+          ],
+          "alias": "ship_count_2023"
+        },
+        {
+          "type": "Func", 
+          "name": "COUNT",
+          "args": [
+            {
+              "type": "Column",
+              "name": "SHIP_ID"
+            }
+          ],
+          "alias": "ship_count_2024"
+        }
+      ],
+      "from": {
+        "relations": [
+          {
+            "type": "Table",
+            "name": "ZH_DWS.DWS_SHIPLOCK_DATA",
+            "alias": "dws"
+          }
+        ]
+      },
+      "where": {
+        "type": "Binary",
+        "op": "AND",
+        "left": {
+          "type": "Binary",
+          "op": "EQ", 
+          "left": {
+            "type": "Column",
+            "name": "STATION_ID"
+          },
+          "right": {
+            "type": "Literal",
+            "kind": "string", 
+            "value": "CZ"
+          }
+        },
+        "right": {
+          "type": "Binary",
+          "op": "AND",
+          "left": {
+            "type": "Binary",
+            "op": "EQ",
+            "left": {
+              "type": "Column", 
+              "name": "CURRSTATE_NAME"
+            },
+            "right": {
+              "type": "Literal",
+              "kind": "string",
+              "value": "4"
+            }
+          },
+          "right": {
+            "type": "Binary",
+            "op": "OR",
+            "left": {
+              "type": "Binary",
+              "op": "AND",
+              "left": {
+                "type": "Binary",
+                "op": "GTE",
+                "left": {
+                  "type": "Column",
+                  "name": "PASS_TIME"
+                },
+                "right": {
+                  "type": "Literal",
+                  "kind": "string",
+                  "value": "2023-07-01"
+                }
+              },
+              "right": {
+                "type": "Binary", 
+                "op": "LTE",
+                "left": {
+                  "type": "Column",
+                  "name": "PASS_TIME"
+                },
+                "right": {
+                  "type": "Literal",
+                  "kind": "string",
+                  "value": "2023-09-30"
+                }
+              }
+            },
+            "right": {
+              "type": "Binary",
+              "op": "AND", 
+              "left": {
+                "type": "Binary",
+                "op": "GTE",
+                "left": {
+                  "type": "Column",
+                  "name": "PASS_TIME"
+                },
+                "right": {
+                  "type": "Literal",
+                  "kind": "string",
+                  "value": "2024-07-01"
+                }
+              },
+              "right": {
+                "type": "Binary",
+                "op": "LTE", 
+                "left": {
+                  "type": "Column",
+                  "name": "PASS_TIME"
+                },
+                "right": {
+                  "type": "Literal",
+                  "kind": "string",
+                  "value": "2024-09-30"
+                }
+              }
+            }
+          }
+        }
+      },
+      "group_by": [
+        {
+          "type": "Func",
+          "name": "TO_CHAR",
+          "args": [
+            {
+              "type": "Column",
+              "name": "PASS_TIME"
+            },
+            {
+              "type": "Literal", 
+              "kind": "string",
+              "value": "yyyy-MM"
+            }
+          ]
+        }
+      ],
+      "order_by": [
+        {
+          "expr": {
+            "type": "Func",
+            "name": "TO_CHAR", 
+            "args": [
+              {
+                "type": "Column",
+                "name": "PASS_TIME"
+              },
+              {
+                "type": "Literal",
+                "kind": "string",
+                "value": "yyyy-MM"
+              }
+            ]
+          },
+          "direction": "ASC"
+        }
+      ]
+    }
+  ]
+}

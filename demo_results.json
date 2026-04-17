@@ -1,0 +1,687 @@
+[
+  {
+    "success": true,
+    "frontend_params": {
+      "object": "长洲船闸",
+      "metric": "船闸艘次",
+      "time": "2023/2024 Q3",
+      "group_by": "月份",
+      "comparison": "同比",
+      "candidate_selection": "已过闸船舶"
+    },
+    "ast": {
+      "type": "Program",
+      "statements": [
+        {
+          "type": "Select",
+          "distinct": false,
+          "projections": [
+            {
+              "type": "Func",
+              "name": "TO_CHAR",
+              "args": [
+                {
+                  "type": "Column",
+                  "name": "PASS_TIME"
+                },
+                {
+                  "type": "Literal",
+                  "kind": "string",
+                  "value": "'yyyy-MM'"
+                }
+              ],
+              "alias": "month_group"
+            },
+            {
+              "type": "Func",
+              "name": "COUNT",
+              "args": [
+                {
+                  "type": "Case",
+                  "base": null,
+                  "whens": [
+                    {
+                      "when": {
+                        "type": "Binary",
+                        "op": "AND",
+                        "left": {
+                          "type": "Binary",
+                          "op": "GTE",
+                          "left": {
+                            "type": "Column",
+                            "name": "PASS_TIME"
+                          },
+                          "right": {
+                            "type": "Literal",
+                            "kind": "string",
+                            "value": "'2023-07-01'"
+                          }
+                        },
+                        "right": {
+                          "type": "Binary",
+                          "op": "LTE",
+                          "left": {
+                            "type": "Column",
+                            "name": "PASS_TIME"
+                          },
+                          "right": {
+                            "type": "Literal",
+                            "kind": "string",
+                            "value": "'2023-09-30'"
+                          }
+                        }
+                      },
+                      "then": {
+                        "type": "Column",
+                        "name": "SHIP_ID"
+                      }
+                    }
+                  ],
+                  "else": {
+                    "type": "Literal",
+                    "kind": "null",
+                    "value": null
+                  }
+                }
+              ],
+              "alias": "count_2023"
+            },
+            {
+              "type": "Func",
+              "name": "COUNT",
+              "args": [
+                {
+                  "type": "Case",
+                  "base": null,
+                  "whens": [
+                    {
+                      "when": {
+                        "type": "Binary",
+                        "op": "AND",
+                        "left": {
+                          "type": "Binary",
+                          "op": "GTE",
+                          "left": {
+                            "type": "Column",
+                            "name": "PASS_TIME"
+                          },
+                          "right": {
+                            "type": "Literal",
+                            "kind": "string",
+                            "value": "'2024-07-01'"
+                          }
+                        },
+                        "right": {
+                          "type": "Binary",
+                          "op": "LTE",
+                          "left": {
+                            "type": "Column",
+                            "name": "PASS_TIME"
+                          },
+                          "right": {
+                            "type": "Literal",
+                            "kind": "string",
+                            "value": "'2024-09-30'"
+                          }
+                        }
+                      },
+                      "then": {
+                        "type": "Column",
+                        "name": "SHIP_ID"
+                      }
+                    }
+                  ],
+                  "else": {
+                    "type": "Literal",
+                    "kind": "null",
+                    "value": null
+                  }
+                }
+              ],
+              "alias": "count_2024"
+            }
+          ],
+          "from": {
+            "relations": [
+              {
+                "type": "Table",
+                "name": "ZH_DWS.DWS_SHIPLOCK_DATA",
+                "alias": null
+              }
+            ]
+          },
+          "where": {
+            "type": "Binary",
+            "op": "AND",
+            "left": {
+              "type": "Binary",
+              "op": "AND",
+              "left": {
+                "type": "Binary",
+                "op": "EQ",
+                "left": {
+                  "type": "Column",
+                  "name": "STATION_ID"
+                },
+                "right": {
+                  "type": "Literal",
+                  "kind": "string",
+                  "value": "'CZ'"
+                }
+              },
+              "right": {
+                "type": "Binary",
+                "op": "EQ",
+                "left": {
+                  "type": "Column",
+                  "name": "CURRSTATE_NAME"
+                },
+                "right": {
+                  "type": "Literal",
+                  "kind": "string",
+                  "value": "'4'"
+                }
+              }
+            },
+            "right": {
+              "type": "Binary",
+              "op": "OR",
+              "left": {
+                "type": "Binary",
+                "op": "AND",
+                "left": {
+                  "type": "Binary",
+                  "op": "GTE",
+                  "left": {
+                    "type": "Column",
+                    "name": "PASS_TIME"
+                  },
+                  "right": {
+                    "type": "Literal",
+                    "kind": "string",
+                    "value": "'2023-07-01'"
+                  }
+                },
+                "right": {
+                  "type": "Binary",
+                  "op": "LTE",
+                  "left": {
+                    "type": "Column",
+                    "name": "PASS_TIME"
+                  },
+                  "right": {
+                    "type": "Literal",
+                    "kind": "string",
+                    "value": "'2023-09-30'"
+                  }
+                }
+              },
+              "right": {
+                "type": "Binary",
+                "op": "AND",
+                "left": {
+                  "type": "Binary",
+                  "op": "GTE",
+                  "left": {
+                    "type": "Column",
+                    "name": "PASS_TIME"
+                  },
+                  "right": {
+                    "type": "Literal",
+                    "kind": "string",
+                    "value": "'2024-07-01'"
+                  }
+                },
+                "right": {
+                  "type": "Binary",
+                  "op": "LTE",
+                  "left": {
+                    "type": "Column",
+                    "name": "PASS_TIME"
+                  },
+                  "right": {
+                    "type": "Literal",
+                    "kind": "string",
+                    "value": "'2024-09-30'"
+                  }
+                }
+              }
+            }
+          },
+          "group_by": [
+            {
+              "type": "Func",
+              "name": "TO_CHAR",
+              "args": [
+                {
+                  "type": "Column",
+                  "name": "PASS_TIME"
+                },
+                {
+                  "type": "Literal",
+                  "kind": "string",
+                  "value": "'yyyy-MM'"
+                }
+              ]
+            }
+          ],
+          "having": null,
+          "order_by": [
+            {
+              "expr": {
+                "type": "Func",
+                "name": "TO_CHAR",
+                "args": [
+                  {
+                    "type": "Column",
+                    "name": "PASS_TIME"
+                  },
+                  {
+                    "type": "Literal",
+                    "kind": "string",
+                    "value": "'yyyy-MM'"
+                  }
+                ]
+              },
+              "direction": "ASC"
+            }
+          ],
+          "limit": null
+        }
+      ]
+    },
+    "sql": "SELECT TO_CHAR(PASS_TIME, 'yyyy-MM') AS month_group, COUNT(CASE WHEN ((PASS_TIME >= '2023-07-01') AND (PASS_TIME <= '2023-09-30')) THEN SHIP_ID ELSE NULL END) AS count_2023, COUNT(CASE WHEN ((PASS_TIME >= '2024-07-01') AND (PASS_TIME <= '2024-09-30')) THEN SHIP_ID ELSE NULL END) AS count_2024 FROM ZH_DWS.DWS_SHIPLOCK_DATA None WHERE (((STATION_ID = 'CZ') AND (CURRSTATE_NAME = '4')) AND (((PASS_TIME >= '2023-07-01') AND (PASS_TIME <= '2023-09-30')) OR ((PASS_TIME >= '2024-07-01') AND (PASS_TIME <= '2024-09-30')))) GROUP BY TO_CHAR(PASS_TIME, 'yyyy-MM') ORDER BY TO_CHAR(PASS_TIME, 'yyyy-MM') ASC;",
+    "error": null
+  },
+  {
+    "success": true,
+    "frontend_params": {
+      "object": "长洲船闸",
+      "metric": "船闸艘次",
+      "time": "2023/2024 Q3",
+      "group_by": "月份",
+      "comparison": "同比",
+      "candidate_selection": "已过闸船舶",
+      "additional_filters": [
+        "仅下行船舶"
+      ]
+    },
+    "ast": {
+      "type": "Program",
+      "statements": [
+        {
+          "type": "Select",
+          "distinct": false,
+          "projections": [
+            {
+              "type": "Func",
+              "name": "TO_CHAR",
+              "args": [
+                {
+                  "type": "Column",
+                  "name": "PASS_TIME"
+                },
+                {
+                  "type": "Literal",
+                  "kind": "string",
+                  "value": "'yyyy-MM'"
+                }
+              ],
+              "alias": "month_group"
+            },
+            {
+              "type": "Func",
+              "name": "COUNT",
+              "args": [
+                {
+                  "type": "Case",
+                  "base": null,
+                  "whens": [
+                    {
+                      "when": {
+                        "type": "Binary",
+                        "op": "AND",
+                        "left": {
+                          "type": "Binary",
+                          "op": "GTE",
+                          "left": {
+                            "type": "Column",
+                            "name": "PASS_TIME"
+                          },
+                          "right": {
+                            "type": "Literal",
+                            "kind": "string",
+                            "value": "'2023-07-01'"
+                          }
+                        },
+                        "right": {
+                          "type": "Binary",
+                          "op": "LTE",
+                          "left": {
+                            "type": "Column",
+                            "name": "PASS_TIME"
+                          },
+                          "right": {
+                            "type": "Literal",
+                            "kind": "string",
+                            "value": "'2023-09-30'"
+                          }
+                        }
+                      },
+                      "then": {
+                        "type": "Column",
+                        "name": "SHIP_ID"
+                      }
+                    }
+                  ],
+                  "else": {
+                    "type": "Literal",
+                    "kind": "null",
+                    "value": null
+                  }
+                }
+              ],
+              "alias": "count_2023"
+            },
+            {
+              "type": "Func",
+              "name": "COUNT",
+              "args": [
+                {
+                  "type": "Case",
+                  "base": null,
+                  "whens": [
+                    {
+                      "when": {
+                        "type": "Binary",
+                        "op": "AND",
+                        "left": {
+                          "type": "Binary",
+                          "op": "GTE",
+                          "left": {
+                            "type": "Column",
+                            "name": "PASS_TIME"
+                          },
+                          "right": {
+                            "type": "Literal",
+                            "kind": "string",
+                            "value": "'2024-07-01'"
+                          }
+                        },
+                        "right": {
+                          "type": "Binary",
+                          "op": "LTE",
+                          "left": {
+                            "type": "Column",
+                            "name": "PASS_TIME"
+                          },
+                          "right": {
+                            "type": "Literal",
+                            "kind": "string",
+                            "value": "'2024-09-30'"
+                          }
+                        }
+                      },
+                      "then": {
+                        "type": "Column",
+                        "name": "SHIP_ID"
+                      }
+                    }
+                  ],
+                  "else": {
+                    "type": "Literal",
+                    "kind": "null",
+                    "value": null
+                  }
+                }
+              ],
+              "alias": "count_2024"
+            }
+          ],
+          "from": {
+            "relations": [
+              {
+                "type": "Table",
+                "name": "ZH_DWS.DWS_SHIPLOCK_DATA",
+                "alias": null
+              }
+            ]
+          },
+          "where": {
+            "type": "Binary",
+            "op": "AND",
+            "left": {
+              "type": "Binary",
+              "op": "AND",
+              "left": {
+                "type": "Binary",
+                "op": "AND",
+                "left": {
+                  "type": "Binary",
+                  "op": "EQ",
+                  "left": {
+                    "type": "Column",
+                    "name": "STATION_ID"
+                  },
+                  "right": {
+                    "type": "Literal",
+                    "kind": "string",
+                    "value": "'CZ'"
+                  }
+                },
+                "right": {
+                  "type": "Binary",
+                  "op": "EQ",
+                  "left": {
+                    "type": "Column",
+                    "name": "CURRSTATE_NAME"
+                  },
+                  "right": {
+                    "type": "Literal",
+                    "kind": "string",
+                    "value": "'4'"
+                  }
+                }
+              },
+              "right": {
+                "type": "Binary",
+                "op": "OR",
+                "left": {
+                  "type": "Binary",
+                  "op": "AND",
+                  "left": {
+                    "type": "Binary",
+                    "op": "GTE",
+                    "left": {
+                      "type": "Column",
+                      "name": "PASS_TIME"
+                    },
+                    "right": {
+                      "type": "Literal",
+                      "kind": "string",
+                      "value": "'2023-07-01'"
+                    }
+                  },
+                  "right": {
+                    "type": "Binary",
+                    "op": "LTE",
+                    "left": {
+                      "type": "Column",
+                      "name": "PASS_TIME"
+                    },
+                    "right": {
+                      "type": "Literal",
+                      "kind": "string",
+                      "value": "'2023-09-30'"
+                    }
+                  }
+                },
+                "right": {
+                  "type": "Binary",
+                  "op": "AND",
+                  "left": {
+                    "type": "Binary",
+                    "op": "GTE",
+                    "left": {
+                      "type": "Column",
+                      "name": "PASS_TIME"
+                    },
+                    "right": {
+                      "type": "Literal",
+                      "kind": "string",
+                      "value": "'2024-07-01'"
+                    }
+                  },
+                  "right": {
+                    "type": "Binary",
+                    "op": "LTE",
+                    "left": {
+                      "type": "Column",
+                      "name": "PASS_TIME"
+                    },
+                    "right": {
+                      "type": "Literal",
+                      "kind": "string",
+                      "value": "'2024-09-30'"
+                    }
+                  }
+                }
+              }
+            },
+            "right": {
+              "type": "Binary",
+              "op": "EQ",
+              "left": {
+                "type": "Column",
+                "name": "PASS_WAY"
+              },
+              "right": {
+                "type": "Literal",
+                "kind": "string",
+                "value": "'下行'"
+              }
+            }
+          },
+          "group_by": [
+            {
+              "type": "Func",
+              "name": "TO_CHAR",
+              "args": [
+                {
+                  "type": "Column",
+                  "name": "PASS_TIME"
+                },
+                {
+                  "type": "Literal",
+                  "kind": "string",
+                  "value": "'yyyy-MM'"
+                }
+              ]
+            }
+          ],
+          "having": null,
+          "order_by": [
+            {
+              "expr": {
+                "type": "Func",
+                "name": "TO_CHAR",
+                "args": [
+                  {
+                    "type": "Column",
+                    "name": "PASS_TIME"
+                  },
+                  {
+                    "type": "Literal",
+                    "kind": "string",
+                    "value": "'yyyy-MM'"
+                  }
+                ]
+              },
+              "direction": "ASC"
+            }
+          ],
+          "limit": null
+        }
+      ]
+    },
+    "sql": "SELECT TO_CHAR(PASS_TIME, 'yyyy-MM') AS month_group, COUNT(CASE WHEN ((PASS_TIME >= '2023-07-01') AND (PASS_TIME <= '2023-09-30')) THEN SHIP_ID ELSE NULL END) AS count_2023, COUNT(CASE WHEN ((PASS_TIME >= '2024-07-01') AND (PASS_TIME <= '2024-09-30')) THEN SHIP_ID ELSE NULL END) AS count_2024 FROM ZH_DWS.DWS_SHIPLOCK_DATA None WHERE ((((STATION_ID = 'CZ') AND (CURRSTATE_NAME = '4')) AND (((PASS_TIME >= '2023-07-01') AND (PASS_TIME <= '2023-09-30')) OR ((PASS_TIME >= '2024-07-01') AND (PASS_TIME <= '2024-09-30')))) AND (PASS_WAY = '下行')) GROUP BY TO_CHAR(PASS_TIME, 'yyyy-MM') ORDER BY TO_CHAR(PASS_TIME, 'yyyy-MM') ASC;",
+    "error": null
+  },
+  {
+    "success": true,
+    "frontend_params": {
+      "object": "长洲船闸",
+      "metric": "载重",
+      "time": "2024 Q3",
+      "group_by": "船舶类型",
+      "candidate_selection": "已过闸船舶"
+    },
+    "ast": {
+      "type": "Program",
+      "statements": [
+        {
+          "type": "Select",
+          "distinct": false,
+          "projections": [
+            {
+              "type": "Func",
+              "name": "SUM",
+              "args": [
+                {
+                  "type": "Column",
+                  "name": "TONNAGE"
+                }
+              ],
+              "alias": "sum_tonnage"
+            }
+          ],
+          "from": {
+            "relations": [
+              {
+                "type": "Table",
+                "name": "ZH_DWS.DWS_SHIPLOCK_DATA",
+                "alias": null
+              }
+            ]
+          },
+          "where": {
+            "type": "Binary",
+            "op": "AND",
+            "left": {
+              "type": "Binary",
+              "op": "EQ",
+              "left": {
+                "type": "Column",
+                "name": "STATION_ID"
+              },
+              "right": {
+                "type": "Literal",
+                "kind": "string",
+                "value": "'CZ'"
+              }
+            },
+            "right": {
+              "type": "Binary",
+              "op": "EQ",
+              "left": {
+                "type": "Column",
+                "name": "CURRSTATE_NAME"
+              },
+              "right": {
+                "type": "Literal",
+                "kind": "string",
+                "value": "'4'"
+              }
+            }
+          },
+          "group_by": [],
+          "having": null,
+          "order_by": [],
+          "limit": null
+        }
+      ]
+    },
+    "sql": "SELECT SUM(TONNAGE) AS sum_tonnage FROM ZH_DWS.DWS_SHIPLOCK_DATA None WHERE ((STATION_ID = 'CZ') AND (CURRSTATE_NAME = '4'));",
+    "error": null
+  }
+]
